@@ -3,3 +3,4 @@ networkx
 streamlit
 folium
 streamlit-folium
+matplotlib
