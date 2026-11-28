@@ -1,0 +1,318 @@
+SMART DELIVERY ROUTE OPTIMIZATION SYSTEM
+
+Problem Statement:
+
+The Smart Delivery Route Optimization System is designed to help
+delivery services find efficient routes between delivery locations
+and schedule deliveries in an organized manner.
+
+The system represents locations as nodes and roads as edges in a
+graph. It uses shortest-path algorithms to calculate efficient
+routes, greedy techniques to prioritize delivery scheduling, and
+suitable data structures to manage location and delivery data.
+
+The main objective is to reduce total travel distance, improve
+delivery efficiency, and analyze the performance of routing and
+scheduling algorithms.
+
+
+PROJECT OBJECTIVES
+
+1. Represent delivery locations and roads using a graph data structure.
+
+2. Find the shortest path between delivery locations using
+   efficient shortest-path algorithms.
+
+3. Manage locations and delivery information using suitable
+   data structures such as dictionaries, lists and arrays.
+
+4. Use a priority queue or min-heap to efficiently process
+   shortest-path calculations.
+
+5. Apply a greedy approach to prioritize and schedule deliveries.
+
+6. Measure algorithm execution time and analyze performance
+   for different graph sizes.
+
+7. Handle invalid inputs, unreachable locations and
+   disconnected graphs.
+
+8. Visualize optimized delivery routes and performance results.
+
+
+SYSTEM REQUIREMENTS
+
+Hardware Requirements:
+- Computer or laptop
+- Minimum 4 GB RAM
+- Keyboard and display
+
+Software Requirements:
+- Windows/Linux operating system
+- Python 3.x
+- Visual Studio Code
+- Python extension for VS Code
+
+Programming Language:
+- Python
+
+Application Type:
+- Console-based interactive application
+
+
+
+DATA STRUCTURE SELECTION
+
+1. Graph (Adjacency List)
+   Used to represent delivery locations as vertices and roads
+   as edges. Each road will have a distance or travel cost.
+
+2. Dictionary (Hash Map)
+   Used to store location details and access locations quickly
+   using their names or IDs.
+
+3. List (Array)
+   Used to store delivery requests, routes, path information
+   and collections of locations.
+
+4. Priority Queue (Min Heap)
+   Used in shortest-path calculations to process the location
+   with the smallest known distance efficiently.
+
+5. Set
+   Used to track visited locations and avoid repeated processing
+   during graph traversal and route calculations.
+
+6. Tuple
+   Used to store road information such as connected locations
+   and distances in a compact form.
+
+
+   SYSTEM DESIGN LOGIC
+
+1. The system will store delivery locations as graph nodes.
+
+2. Roads connecting two locations will be represented as graph edges.
+   Each edge will contain a distance or travel cost.
+
+3. The graph will use an adjacency list representation to store
+   connected locations efficiently.
+
+4. Dijkstra's Algorithm will calculate the shortest distance
+   from a selected starting location to other locations.
+
+5. A Min Heap / Priority Queue will process locations in order
+   of their current shortest known distance.
+
+6. A Greedy Scheduling Algorithm will prioritize deliveries
+   according to selected criteria such as distance or priority.
+
+7. The system will display the selected route, total distance,
+   delivery order and performance information.
+
+8. The system will validate inputs and handle unreachable
+   locations and invalid delivery requests.
+
+
+
+   SYSTEM WORKFLOW
+
+Step 1: Start the application.
+
+Step 2: Load delivery locations and road-distance data.
+
+Step 3: Display the available locations and menu options.
+
+Step 4: Accept the source location and destination location
+        from the user.
+
+Step 5: Apply Dijkstra's Algorithm to find the shortest route.
+
+Step 6: Use the Greedy Algorithm to arrange delivery tasks
+        according to the selected scheduling strategy.
+
+Step 7: Calculate total route distance and execution time.
+
+Step 8: Display the optimized route, delivery schedule
+        and performance results.
+
+Step 9: Allow the user to perform another operation
+        or exit the application.
+
+
+ALGORITHM SELECTION
+
+1. Dijkstra's Shortest Path Algorithm
+   Purpose: To find the shortest distance and optimal path
+   between delivery locations in a weighted graph.
+
+2. Greedy Scheduling Algorithm
+   Purpose: To prioritize and arrange delivery tasks using
+   selected criteria such as shortest distance or delivery priority.
+
+3. Graph Traversal
+   Purpose: To explore connected locations and identify
+   reachable or unreachable delivery points.
+
+4. Performance Benchmarking
+   Purpose: To measure algorithm execution time for different
+   graph sizes and analyze efficiency.
+
+EXPECTED OUTCOMES
+
+1. The system will identify efficient routes between
+   delivery locations.
+
+2. It will calculate the shortest distance between
+   selected locations.
+
+3. It will arrange delivery tasks using a scheduling
+   strategy.
+
+4. It will reduce unnecessary travel distance in the
+   simulated delivery network.
+
+5. It will provide route information and delivery
+   scheduling results.
+
+6. It will measure and compare algorithm performance.
+
+7. It will handle invalid inputs and disconnected
+   delivery locations reliably.
+
+8. It will provide a connected, interactive and practical
+   delivery route optimization application.
+
+
+LIMITATIONS AND ASSUMPTIONS
+
+1. Road distances are assumed to be fixed for the simulation.
+
+2. The system does not use live GPS tracking.
+
+3. Real-time traffic conditions are not considered.
+
+4. The shortest route is calculated using the distance
+   values provided in the dataset.
+
+5. Delivery scheduling is based on predefined greedy
+   selection criteria.
+
+6. The system is designed as a simulation and does not
+   perform actual parcel deliveries.
+
+7. The accuracy of route results depends on the correctness
+   of the road and distance data.
+
+
+SYSTEM ARCHITECTURE
+
+                 USER
+                  |
+                  v
+          MAIN MENU / INPUT
+                  |
+                  v
+          DELIVERY DATA INPUT
+                  |
+                  v
+          GRAPH REPRESENTATION
+          (Adjacency List)
+                  |
+          +-------+--------+
+          |               |
+          v               v
+    SHORTEST PATH     DELIVERY SCHEDULER
+     (DIJKSTRA)       (GREEDY APPROACH)
+          |               |
+          v               v
+    PRIORITY QUEUE    DELIVERY PRIORITY
+      (MIN HEAP)       AND ORDER
+          |               |
+          +-------+-------+
+                  |
+                  v
+          OPTIMIZED RESULTS
+                  |
+                  v
+       ROUTE / DISTANCE / TIME
+          / PERFORMANCE
+
+
+
+
+DATA STRUCTURE MAPPING
+
+1. Graph
+   Application: Road network representation.
+   Purpose: Connect delivery locations through roads and distances.
+
+2. Dictionary
+   Application: Location lookup and graph storage.
+   Purpose: Access location data efficiently using keys.
+
+3. List
+   Application: Delivery orders, routes and neighboring nodes.
+   Purpose: Store multiple records and ordered information.
+
+4. Min Heap / Priority Queue
+   Application: Dijkstra's Algorithm.
+   Purpose: Process the node with the smallest tentative distance.
+
+5. Set
+   Application: Visited nodes and processed locations.
+   Purpose: Avoid unnecessary repeated processing.
+
+6. Tuple
+   Application: Road connections and heap entries.
+   Purpose: Store paired or grouped values such as node and distance.
+
+
+PHASE 1 DESIGN SUMMARY
+
+The Smart Delivery Route Optimization System uses suitable
+data structures and algorithms to solve a delivery routing
+and scheduling problem.
+
+The graph represents the road network, dictionaries provide
+efficient location access, lists store delivery information,
+and a min-heap supports shortest-path computation.
+
+Dijkstra's Algorithm is selected for shortest path calculation,
+while a Greedy Algorithm is used for delivery scheduling.
+
+The system design focuses on efficiency, modularity, reliability,
+input validation, route optimization and performance analysis.
+
+This design provides the foundation for the practical
+implementation of the system in Phase 2.
+
+
+
+GRAPH REPRESENTATION EXAMPLE
+
+Delivery Locations:
+A = Warehouse
+B = North Zone
+C = South Zone
+D = East Zone
+E = West Zone
+
+Road Distances:
+Warehouse - North Zone = 4 km
+Warehouse - South Zone = 2 km
+North Zone - East Zone = 5 km
+South Zone - East Zone = 8 km
+South Zone - West Zone = 10 km
+East Zone - West Zone = 2 km
+
+Adjacency List Representation:
+
+Warehouse: North Zone (4), South Zone (2)
+North Zone: Warehouse (4), East Zone (5)
+South Zone: Warehouse (2), East Zone (8), West Zone (10)
+East Zone: North Zone (5), South Zone (8), West Zone (2)
+West Zone: South Zone (10), East Zone (2)
+
+Here, locations represent vertices, roads represent edges,
+and the numbers represent road distances in kilometres.

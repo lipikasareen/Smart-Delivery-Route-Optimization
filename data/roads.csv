@@ -1,0 +1,7 @@
+source,destination,distance
+Warehouse,North Zone,4
+Warehouse,South Zone,2
+North Zone,East Zone,5
+South Zone,East Zone,8
+South Zone,West Zone,10
+East Zone,West Zone,2

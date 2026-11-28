@@ -1,0 +1,21 @@
+delivery_id,location,priority,distance_from_warehouse
+D101,North Zone,High,4
+D102,South Zone,Medium,2
+D103,East Zone,High,9
+D104,West Zone,Low,11
+D105,East Zone,Medium,9
+D106,South Zone,High,3
+D107,North Zone,Low,6
+D108,West Zone,High,12
+D109,East Zone,Low,7
+D110,South Zone,Low,5
+D111,North Zone,Medium,8
+D112,West Zone,Medium,10
+D113,East Zone,High,6
+D114,South Zone,High,4
+D115,West Zone,Low,13
+D116,North Zone,High,3
+D117,East Zone,Medium,8
+D118,South Zone,Medium,7
+D119,West Zone,High,9
+D120,North Zone,Low,5
