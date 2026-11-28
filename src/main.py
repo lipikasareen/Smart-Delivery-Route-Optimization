@@ -1,4 +1,3 @@
-
 import pandas as pd
 import time
 import tracemalloc
@@ -8,6 +7,9 @@ from graph import (
     create_delivery_graph,
     find_shortest_route,
     dijkstra_shortest_route,
+    dijkstra_heap,
+    benchmark_graph_sizes,
+    generate_benchmark_graph,
     generate_graph,
     generate_shortest_route_graph,
     generate_priority_graph,
@@ -172,6 +174,29 @@ print("Dijkstra Route:", " -> ".join(dijkstra_route))
 print("Dijkstra Distance:", dijkstra_distance)
 
 
+# STEP 10B: HEAP (PRIORITY QUEUE) DIJKSTRA ALGORITHM
+
+print("\nHEAP DIJKSTRA ALGORITHM (MIN-HEAP)")
+print("-" * 55)
+
+heap_start = time.perf_counter()
+
+heap_route, heap_distance = (
+    dijkstra_heap(G, source, destination)
+)
+
+heap_time = time.perf_counter() - heap_start
+
+print("Heap Dijkstra Route:", " -> ".join(heap_route))
+print("Heap Dijkstra Distance:", heap_distance)
+print("Heap Dijkstra Execution Time:", round(heap_time, 8), "seconds")
+
+if heap_route == route and heap_distance == distance:
+    print("Heap Verification: PASSED")
+else:
+    print("Heap Verification: FAILED")
+
+
 # STEP 11: ALGORITHM PERFORMANCE COMPARISON
 
 print("\n7. ALGORITHM PERFORMANCE COMPARISON")
@@ -203,6 +228,27 @@ print("\n8. DELIVERY PRIORITY ANALYSIS")
 print("-" * 55)
 
 sorted_deliveries = greedy_delivery_schedule(deliveries)
+
+
+# GREEDY SCHEDULING ANALYSIS
+
+def avg_high_priority_position(df):
+    positions = [
+        i for i, (_, r) in enumerate(df.iterrows(), 1)
+        if r["priority"] == "High"
+    ]
+    return sum(positions) / len(positions)
+
+print("\nGREEDY SCHEDULING ANALYSIS")
+print("-" * 40)
+print(
+    "Avg High-priority position (original order):",
+    round(avg_high_priority_position(deliveries), 2)
+)
+print(
+    "Avg High-priority position (greedy order):",
+    round(avg_high_priority_position(sorted_deliveries), 2)
+)
 
 print(
     sorted_deliveries[
@@ -276,6 +322,25 @@ generate_performance_graph(
 )
 
 print("Saved: outputs/algorithm_performance.png")
+
+
+# STEP 17B: GRAPH SIZE BENCHMARK
+
+print("\nGRAPH SIZE BENCHMARK (MANUAL vs HEAP DIJKSTRA)")
+print("-" * 55)
+
+benchmark_results = benchmark_graph_sizes()
+
+for n, manual_t, heap_t in benchmark_results:
+    print(
+        "Nodes:", n,
+        "| Manual:", round(manual_t, 6), "sec",
+        "| Heap:", round(heap_t, 6), "sec"
+    )
+
+generate_benchmark_graph(benchmark_results)
+
+print("Saved: outputs/graph_size_benchmark.png")
 
 
 # STEP 18: FINAL PERFORMANCE CALCULATION

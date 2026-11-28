@@ -1,8 +1,10 @@
-
 import pandas as pd
 import networkx as nx
 import matplotlib.pyplot as plt
 import os
+import time
+import random
+import heapq
 
 
 # CREATE OUTPUT FOLDER
@@ -118,6 +120,98 @@ def dijkstra_shortest_route(G, source, destination):
     route.reverse()
 
     return route, distances[destination]
+
+
+# STEP 3B: HEAP (PRIORITY QUEUE) DIJKSTRA ALGORITHM
+
+def dijkstra_heap(G, source, destination):
+
+    if source not in G:
+        raise nx.NodeNotFound(f"Source {source} not found")
+
+    if destination not in G:
+        raise nx.NodeNotFound(f"Destination {destination} not found")
+
+    distances = {node: float("inf") for node in G.nodes}
+    previous = {node: None for node in G.nodes}
+
+    distances[source] = 0
+
+    heap = [(0, source)]
+    visited = set()
+
+    while heap:
+
+        current_distance, current = heapq.heappop(heap)
+
+        if current in visited:
+            continue
+
+        visited.add(current)
+
+        if current == destination:
+            break
+
+        for neighbor in G.neighbors(current):
+
+            new_distance = (
+                current_distance
+                + G[current][neighbor]["weight"]
+            )
+
+            if new_distance < distances[neighbor]:
+
+                distances[neighbor] = new_distance
+                previous[neighbor] = current
+
+                heapq.heappush(heap, (new_distance, neighbor))
+
+    if distances[destination] == float("inf"):
+
+        raise nx.NetworkXNoPath(
+            f"No route exists between {source} and {destination}"
+        )
+
+    route = []
+    current = destination
+
+    while current is not None:
+
+        route.append(current)
+        current = previous[current]
+
+    route.reverse()
+
+    return route, distances[destination]
+
+
+# STEP 3C: GRAPH SIZE BENCHMARK (MANUAL vs HEAP DIJKSTRA)
+
+def benchmark_graph_sizes(sizes=(50, 200, 500)):
+
+    results = []
+
+    for n in sizes:
+
+        H = nx.gnm_random_graph(n, n * 4, seed=1)
+
+        if not nx.is_connected(H):
+            continue
+
+        for u, v in H.edges:
+            H[u][v]["weight"] = random.Random(u * 1000 + v).randint(1, 20)
+
+        start = time.perf_counter()
+        dijkstra_shortest_route(H, 0, n - 1)
+        manual_time = time.perf_counter() - start
+
+        start = time.perf_counter()
+        dijkstra_heap(H, 0, n - 1)
+        heap_time = time.perf_counter() - start
+
+        results.append((n, manual_time, heap_time))
+
+    return results
 
 
 # STEP 4: DELIVERY NETWORK GRAPH
@@ -313,6 +407,37 @@ def generate_performance_graph(networkx_time, dijkstra_time):
 
     plt.savefig(
         "outputs/algorithm_performance.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+
+    plt.show()
+    plt.close()
+
+
+# STEP 9: GRAPH SIZE BENCHMARK CHART
+
+def generate_benchmark_graph(results):
+
+    sizes = [r[0] for r in results]
+    manual_times = [r[1] for r in results]
+    heap_times = [r[2] for r in results]
+
+    plt.figure(figsize=(8, 6))
+
+    plt.plot(sizes, manual_times, marker="o", label="Manual Dijkstra (O(V^2))")
+    plt.plot(sizes, heap_times, marker="s", label="Heap Dijkstra (O((V+E) log V))")
+
+    plt.xlabel("Number of Nodes")
+    plt.ylabel("Execution Time (Seconds)")
+    plt.title("Dijkstra Performance for Different Graph Sizes")
+    plt.legend()
+    plt.grid(True, alpha=0.3)
+
+    plt.tight_layout()
+
+    plt.savefig(
+        "outputs/graph_size_benchmark.png",
         dpi=300,
         bbox_inches="tight"
     )
